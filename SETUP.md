@@ -98,3 +98,43 @@ ollama list
 Il proxy HTTP si trova in: **Dashboard RunPod → Connect → HTTP Proxy → Port 11434**
 
 Sostituire l'URL nel `config.json` se il proxy viene rigenerato.
+
+---
+
+## Storico setup (12 Maggio 2026)
+
+### Prima sessione
+- Creato pod RunPod RTX 4090 (template PyTorch 2.8)
+- Installato Ollama, provato `llama3.1:8b` e `qwen2.5-coder:14b`
+- Tool calling non funzionava bene → passato a `qwen3:8b`
+- Rinominato `OPENCODE.md` → `AGENTS.md` (OpenCode carica AGENTS.md automaticamente)
+- Configurato OpenCode in locale per usare Ollama su RunPod
+
+### QMD installazione
+- Installato `@tobilu/qmd` in locale (WSL) e sul pod RunPod
+- Embedding locale: 8 minuti su CPU (73 chunks, 35 documenti)
+- Embedding su GPU (RunPod): 17 secondi
+- Query con reranking su GPU: ~20 secondi
+- QMD su CPU locale era lentissimo per via del reranking
+- Creato `qmd-search.sh` (rsync + query su GPU)
+
+### QMD come MCP
+- Tentata integrazione QMD come MCP server in OpenCode
+- Non riuscita per problemi di PATH con npm Windows vs WSL
+- Skill QMD installata in `~/.agents/skills/qmd/` e linkata a OpenCode
+
+### Configurazione finale
+| Cosa | Dove |
+|---|---|
+| Wiki (raw/, wiki/) | Locale WSL |
+| OpenCode | Locale WSL |
+| QMD ricerca | RunPod (GPU) |
+| LLM (Qwen 3 8B) | RunPod (RTX 4090) |
+
+### GitHub
+- Repository: `github.com/dpacquola/llmwiki.git`
+- Pushato dopo primo setup con commit: "Switch to OpenCode, add QMD search on RunPod, ingest new sources"
+
+### Pulizia pod
+- Rimossi `llama3.1:8b` e `qwen2.5-coder:14b` da Ollama (liberati ~14 GB)
+- Mantenuti: `qwen3:8b` (5.2 GB), modelli QMD (2.2 GB)
