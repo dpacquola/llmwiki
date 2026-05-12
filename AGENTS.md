@@ -23,6 +23,16 @@ llm-wiki/
 
 ---
 
+## Search with QMD (RunPod GPU)
+
+Before answering questions, search the wiki on the RunPod GPU:
+```bash
+cd /home/dpac/LLM/llm-wiki && bash qmd-search.sh "<query>"
+```
+Read the result files, then answer.
+
+---
+
 ## Page Conventions
 
 ### Frontmatter

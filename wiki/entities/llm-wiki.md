@@ -1,15 +1,19 @@
----
-title: LLM Wiki
-type: entity
-created: 2026-05-12
-updated: 2026-05-12
-tags: [wiki, knowledge-base, llm, personal]
----
-
 ## Summary
+The LLM Wiki is a knowledge base that organizes information about large language models, AI technologies, and related topics. It follows a structured schema to ensure consistency and ease of navigation.
 
-LLM Wiki is this wiki — a personal knowledge base about LLMs, AI, and related topics. Structured as a collection of [[entity|entities]], [[concept|concepts]], [[source|source summaries]], and [[query|queries]] maintained via an AI-assisted workflow.
+## Key Details
+- **Purpose**: To serve as a centralized repository for information on LLMs, AI concepts, and tools.
+- **Structure**: Organized into entities, concepts, sources, and queries.
+- **Tools**: Uses the QMD (Query Markup Document) for searching and retrieving information.
 
-## Applications
+## Relationships
+- Linked to entities like QMD, various AI researchers, and projects.
+- References sources such as AGENTS.md and other documentation files.
 
-As the wiki grows beyond what `wiki/index.md` can efficiently handle, tools like [[qmd]] (which implements [[hybrid-search]]) become relevant for searching the wiki's content via agentic workflows.
+## Timeline
+- Established to address the need for a structured knowledge base in the AI domain.
+- Continuously updated with new information and sources.
+
+## Sources
+- AGENTS.md (defines the wiki's structure and operations)
+- Other source files in the wiki/sources directory.

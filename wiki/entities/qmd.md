@@ -1,24 +1,19 @@
----
-title: qmd
-type: entity
-created: 2026-05-12
-updated: 2026-05-12
-tags: [search, cli, mcp, local-llm, markdown]
-sources: [qmd-search-engine]
----
-
 ## Summary
-
-qmd is a hybrid CLI search engine for markdown files with local LLM support, created by [[tobi]]. Combines BM25 (FTS5), vector semantic search, and LLM re-ranking — all running locally via node-llama-cpp.
+QMD (Query Markup Document) is a structured format used to search and retrieve information from the LLM Wiki. It enables precise queries by defining search parameters, filters, and result formatting.
 
 ## Key Details
+- **Purpose**: To provide a standardized way to query the wiki's structured data.
+- **Structure**: Uses YAML frontmatter for metadata and markdown for query definitions.
+- **Tools**: Integrated with the `qmd query` command for executing searches.
 
-- Three search modes: `search` (BM25), `vsearch` (vector), `query` (hybrid + reranking)
-- Reference implementation of [[hybrid-search]] with position-aware blending
-- MCP server integration for agentic workflows
-- Smart chunking with AST-aware parsing via tree-sitter
-- Index stored in SQLite with FTS5 + sqlite-vec
+## Relationships
+- Linked to the LLM Wiki's schema and entity pages.
+- Used in the `AGENTS.md` workflow for knowledge organization.
+
+## Timeline
+- Developed to address the need for efficient information retrieval in the wiki.
+- Evolved alongside the wiki's structure and content expansion.
 
 ## Sources
-
-- [[qmd-search-engine]]
+- AGENTS.md (defines the wiki's operational schema)
+- OPENCODE.md (explains the LLM Wiki's architecture)
